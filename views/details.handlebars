@@ -1,0 +1,38 @@
+<h1>Employee Details</h1>
+
+{{#if employee}}
+
+<p>Name: {{employee.name}}</p>
+<p>Phone: {{employee.phone}}</p>
+
+<a href="/edit/{{employee.employeeId}}">Edit Details</a>
+
+<h2>Shifts</h2>
+
+<table border="1">
+<tr>
+  <th>Date</th>
+  <th>Start Time</th>
+  <th>End Time</th>
+</tr>
+
+{{#each shifts}}
+<tr>
+  <td>{{date}}</td>
+  <td class="{{#if morning}}morning{{/if}}">
+    {{startTime}}
+  </td>
+  <td>{{endTime}}</td>
+</tr>
+{{/each}}
+</table>
+
+{{else}}
+<p>Employee not found</p>
+{{/if}}
+
+<style>
+.morning {
+  background-color: yellow;
+}
+</style>
